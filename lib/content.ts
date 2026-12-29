@@ -48,7 +48,7 @@ export const proof = {
   items: [
     { value: "10+ years", label: "building production systems" },
     { value: "300k+", label: "businesses on systems I work on" },
-    { value: "2nd Prize", label: "Global Ortho-K Conference 2025" },
+    { value: "2nd Prize", label: "Co-authored myopia study at GOMCC 2025" },
   ],
 }
 
@@ -130,7 +130,7 @@ export const works = {
         "AI-powered diagnostic platform for ophthalmology. Detects pathologic myopia and segments lesions on fundus images using deep learning.",
       problem: "Spotting pathologic myopia on eye scans takes a specialist\u2019s time.",
       built: "A deep-learning model that flags it and outlines the lesions on fundus images, inside a web app.",
-      result: "Won 2nd Prize at the Global Ortho-K Conference 2025; presented at VOS, November 2025.",
+      result: "The study I co-authored took second prize at GOMCC 2025. Dr. Le Thai Minh Hieu presented it, and I led the technical work.",
       stack: "PyTorch \u00b7 TensorFlow \u00b7 OpenCV \u00b7 React",
       href: "https://github.com/nguyentran4896",
       achievement: "2nd Prize \u2014 Global Ortho-K Conference 2025",
@@ -223,18 +223,18 @@ export const facts: Fact[] = [
     title: "Medical AI research",
     keywords: "research medical ai ophthalmology myopia fundus lesion segmentation deep learning hihorus eye pathologic computer vision",
     answer:
-      "Nguyen researches medical AI for ophthalmology. His HiHorus platform detects pathologic myopia and segments lesions on fundus images using deep learning, and won 2nd Prize at the 5th Global Ortho-K & Myopia Conference in 2025.",
-    href: "/#work",
-    source: "Selected work",
+      "Nguyen researches medical AI for ophthalmology. He led the technical work on a co-authored study of pathologic myopia detection and lesion segmentation on fundus images. Dr. Le Thai Minh Hieu presented the study, which took second prize at GOMCC 2025.",
+    href: "/blog/gomcc-2025-pathologic-myopia-ai/",
+    source: "GOMCC research article",
   },
   {
     id: "award",
     title: "Awards and publications",
     keywords: "award prize publication paper conference published recognition honors presented speaking vos ortho-k",
     answer:
-      "2nd Prize at the 5th Global Orthokeratology and Myopia Control Conference (August 2025) for a model that detects pathologic myopia and segments lesions on fundus images, later presented at the Vietnam Ophthalmology Conference, November 2025.",
-    href: "/#work",
-    source: "Selected work",
+      "A study Nguyen co-authored on pathologic myopia and lesion segmentation took second prize at the 5th Global Orthokeratology and Myopia Control Conference in August 2025. Dr. Le Thai Minh Hieu presented it. Nguyen led the technical work.",
+    href: "/blog/gomcc-2025-pathologic-myopia-ai/",
+    source: "GOMCC research article",
   },
   {
     id: "stack",
