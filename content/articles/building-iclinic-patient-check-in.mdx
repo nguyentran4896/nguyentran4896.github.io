@@ -1,0 +1,19 @@
+---
+title: "What building iClinic taught me about patient check-in"
+date: "2026-12-29"
+excerpt: "How I designed check-in, AI-assisted drafts, and the operations dashboard for iClinic."
+tags: ["software engineering", "healthcare", "applied AI"]
+draft: false
+---
+
+One of my first projects at MedEngine was iClinic, software I wrote for a clinic. It had to support a visit from check-in through charting and follow-up on tests and imaging. When working on the interface, I kept coming back to a small question at the front desk. If a patient has already booked an appointment, what does the receptionist have to type again when they arrive?
+
+In iClinic, the receptionist can check the patient in straight from the appointment. The linked record is ready to open, and the appointment moves to **Arrived**. The team can then see who has just checked in, who is being seen, and whose visit is complete. Every time the software asks someone to enter the same information again, it gives them another chance to mistype it. I wanted fewer of those steps. [The iClinic check-in workflow](https://iclinic.phongkhamhieploi.vn/#tinh-nang)
+
+Sometimes there is new information to enter. Staff can describe it in plain language and ask the AI assistant to draft an entry. A clinician can review and edit a draft section before inserting it into the visit note. A staff member can also describe a stock delivery in a message and review the prepared form before saving it. The person doing the work decides what goes into the system. [The iClinic AI assistant](https://iclinic.phongkhamhieploi.vn/#tro-ly-ai)
+
+The clinic manager has a different view of the same day. The dashboard shows appointments and visits, and revenue reports are available by day or month. At the front desk, you need to know who has arrived. As a manager, you need to see how many visits the team is handling and have figures you can come back to when you are deciding what to change. [iClinic features](https://iclinic.phongkhamhieploi.vn/#tinh-nang)
+
+I’m one of four MedEngine co-founders, and I lead technology and data. To see whether the check-in screen works, follow a visit. Open the appointment, check the patient in, and see whether the next person can find the right visit. If they still have to retype something the system already knows, that’s the part I want to fix next. [The MedEngine founding team](https://medengine.vn/doi-sang-lap/)
+
+[Đọc bản tiếng Việt trên MedEngine](https://medengine.vn/kien-thuc/tu-quay-tiep-don-den-iclinic/).
