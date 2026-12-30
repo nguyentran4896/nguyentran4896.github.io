@@ -13,7 +13,8 @@ import { Footer } from "@/components/footer"
 import { formatDate } from "@/lib/format"
 import { ReadingProgress } from "@/components/reading-progress"
 import { mdxComponents } from "@/components/mdx-components"
-import { getAllArticles, getArticleBySlug, getRelatedArticles } from "@/lib/articles"
+import { getAllArticles, getArticleBySlug, getArticleTranslation, getRelatedArticles } from "@/lib/articles"
+import { articleCopy } from "@/lib/content"
 
 const SITE_URL = "https://nguyentran4896.github.io"
 
@@ -41,17 +42,24 @@ export async function generateMetadata({
   const { slug } = await params
   const article = getArticleBySlug(slug)
   if (!article) return {}
+  const translation = getArticleTranslation(article)
   const url = `${SITE_URL}/blog/${article.slug}/`
   const ogImage = ogImageFor(article.slug)
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: { canonical: `/blog/${article.slug}/` },
+    alternates: {
+      canonical: `/blog/${article.slug}/`,
+      languages: translation
+        ? { [article.language]: url, [translation.language]: `${SITE_URL}/blog/${translation.slug}/` }
+        : undefined,
+    },
     openGraph: {
       type: "article",
       url,
       title: article.title,
       description: article.excerpt,
+      locale: article.language === "vi" ? "vi_VN" : undefined,
       siteName: "Nguyen Tran",
       publishedTime: article.date,
       modifiedTime: article.date,
@@ -80,6 +88,8 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
   const article = getArticleBySlug(slug)
   if (!article) notFound()
 
+  const translation = getArticleTranslation(article)
+  const labels = articleCopy[article.language]
   const mins = readingTime(article.content)
   const url = `${SITE_URL}/blog/${article.slug}/`
   const ogImage = ogImageFor(article.slug)
@@ -94,7 +104,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
     image: [ogImage],
     datePublished: article.date,
     dateModified: article.date,
-    inLanguage: "en",
+    inLanguage: article.language,
     keywords: article.tags.join(", "),
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
@@ -126,22 +136,31 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         <ReadingProgress />
         <SiteHeader />
         <main id="main" className="relative">
-          <article className="relative">
+          <article className="relative" lang={article.language}>
             {/* Header — full-bleed editorial intro */}
             <header className="relative px-6 sm:px-10 md:px-12 pt-28 sm:pt-36 md:pt-44 pb-10 md:pb-16">
               <div className="max-w-[68ch] mx-auto">
-                <Link
-                  href="/blog"
-                  className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"
-                >
-                  <span aria-hidden>←</span>
-                  All writing
-                </Link>
+                <div className="mb-10 flex flex-wrap items-center justify-between gap-4 text-sm">
+                  <Link href="/blog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
+                    <span aria-hidden>←</span>
+                    {labels.all}
+                  </Link>
+                  {translation && (
+                    <Link
+                      href={`/blog/${translation.slug}/`}
+                      hrefLang={translation.language}
+                      lang={translation.language}
+                      className="text-accent-text underline underline-offset-4"
+                    >
+                      {articleCopy[translation.language].language}
+                    </Link>
+                  )}
+                </div>
 
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 font-mono text-xs tracking-[0.14em] uppercase text-muted-foreground">
-                  <time dateTime={article.date}>{formatDate(article.date)}</time>
+                  <time dateTime={article.date}>{formatDate(article.date, article.language)}</time>
                   <span aria-hidden className="text-foreground/20">/</span>
-                  <span>{mins} min read</span>
+                  <span>{mins} {labels.minutes}</span>
                   {article.tags.length > 0 && (
                     <>
                       <span aria-hidden className="text-foreground/20">/</span>
@@ -205,11 +224,11 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
               <aside className="px-6 sm:px-10 md:px-12 pb-16 md:pb-20">
                 <div className="max-w-[68ch] mx-auto pt-10 border-t border-border">
                   <p className="font-mono text-xs tracking-[0.3em] uppercase text-muted-foreground mb-8">
-                    Related reading
+                    {labels.related}
                   </p>
                   <ul className="space-y-6">
                     {related.map((r) => (
-                      <li key={r.slug}>
+                      <li key={r.slug} lang={r.language}>
                         <Link href={`/blog/${r.slug}`} className="group block">
                           <h3 className="font-display text-2xl md:text-3xl leading-tight text-foreground group-hover:text-accent-text transition-colors">
                             {r.title}
@@ -220,7 +239,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
                             </p>
                           )}
                           <span className="mt-3 inline-block font-mono text-xs tracking-[0.3em] uppercase text-muted-foreground">
-                            {formatDate(r.date)}
+                            {formatDate(r.date, r.language)}
                             {r.tags.length > 0 && (
                               <>
                                 <span aria-hidden className="mx-2 text-foreground/20">/</span>

@@ -83,13 +83,13 @@ export default function BlogIndexPage() {
           ) : (
             <ol className="mt-16 border-t border-border">
               {articles.map((article) => (
-                <li key={article.slug} className="border-b border-border">
+                <li key={article.slug} lang={article.language} className="border-b border-border">
                   <Link
                     href={`/blog/${article.slug}`}
                     className="group grid gap-3 py-9 sm:grid-cols-[12rem_1fr_auto] sm:items-baseline sm:gap-10"
                   >
                     <time dateTime={article.date} className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                      {formatDate(article.date)}
+                      {formatDate(article.date, article.language)}
                     </time>
                     <div>
                       <h2

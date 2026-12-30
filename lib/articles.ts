@@ -10,6 +10,8 @@ export type Article = {
   date: string
   excerpt: string
   tags: string[]
+  language: "en" | "vi"
+  translationSlug?: string
   draft: boolean
   content: string
 }
@@ -25,6 +27,8 @@ function readArticleFile(filename: string): Article {
     date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? ""),
     excerpt: data.excerpt ?? "",
     tags: Array.isArray(data.tags) ? data.tags : [],
+    language: data.language === "vi" ? "vi" : "en",
+    translationSlug: typeof data.translationSlug === "string" ? data.translationSlug : undefined,
     draft: Boolean(data.draft),
     content,
   }
@@ -48,11 +52,15 @@ export function getArticleBySlug(slug: string): Article | undefined {
   return getAllArticles().find((a) => a.slug === slug)
 }
 
+export function getArticleTranslation(article: Article): Article | undefined {
+  return article.translationSlug ? getArticleBySlug(article.translationSlug) : undefined
+}
+
 export function getRelatedArticles(slug: string, limit = 3): Article[] {
   const all = getAllArticles()
   const current = all.find((a) => a.slug === slug)
   if (!current) return []
-  const others = all.filter((a) => a.slug !== slug && !a.draft)
+  const others = all.filter((a) => a.slug !== slug && a.slug !== current.translationSlug && !a.draft)
   return others
     .map((a) => ({
       article: a,

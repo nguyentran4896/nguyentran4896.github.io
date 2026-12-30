@@ -17,6 +17,11 @@ export const nav = {
   ],
 }
 
+export const articleCopy = {
+  en: { all: "All writing", minutes: "min read", related: "Related reading", language: "English" },
+  vi: { all: "Tất cả bài viết", minutes: "phút đọc", related: "Bài viết liên quan", language: "Tiếng Việt" },
+}
+
 export const hero = {
   greeting: "Hello, I\u2019m Nguyen.",
   lead: "I help teams ship reliable backend systems and turn medical-AI research into working software.",
