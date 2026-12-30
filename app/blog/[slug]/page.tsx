@@ -51,7 +51,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `/blog/${article.slug}/`,
       languages: translation
-        ? { [article.language]: url, [translation.language]: `${SITE_URL}/blog/${translation.slug}/` }
+        ? { [article.language]: url, [translation.language]: new URL(translation.href, SITE_URL).href }
         : undefined,
     },
     openGraph: {
@@ -147,7 +147,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
                   </Link>
                   {translation && (
                     <Link
-                      href={`/blog/${translation.slug}/`}
+                      href={translation.href}
                       hrefLang={translation.language}
                       lang={translation.language}
                       className="text-accent-text underline underline-offset-4"
@@ -158,6 +158,10 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 font-mono text-xs tracking-[0.14em] uppercase text-muted-foreground">
+                  <Link href="/#about" rel="author" className="text-accent-text underline underline-offset-4">
+                    {labels.author}
+                  </Link>
+                  <span aria-hidden className="text-foreground/20">/</span>
                   <time dateTime={article.date}>{formatDate(article.date, article.language)}</time>
                   <span aria-hidden className="text-foreground/20">/</span>
                   <span>{mins} {labels.minutes}</span>

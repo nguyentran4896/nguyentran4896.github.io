@@ -18,8 +18,8 @@ export const nav = {
 }
 
 export const articleCopy = {
-  en: { all: "All writing", minutes: "min read", related: "Related reading", language: "English" },
-  vi: { all: "Tất cả bài viết", minutes: "phút đọc", related: "Bài viết liên quan", language: "Tiếng Việt" },
+  en: { all: "All writing", minutes: "min read", related: "Related reading", language: "English", author: "Nguyen Tran" },
+  vi: { all: "Tất cả bài viết", minutes: "phút đọc", related: "Bài viết liên quan", language: "Tiếng Việt", author: "Nguyên Trần" },
 }
 
 export const hero = {

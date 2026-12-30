@@ -12,6 +12,7 @@ export type Article = {
   tags: string[]
   language: "en" | "vi"
   translationSlug?: string
+  translationUrl?: string
   draft: boolean
   content: string
 }
@@ -29,6 +30,7 @@ function readArticleFile(filename: string): Article {
     tags: Array.isArray(data.tags) ? data.tags : [],
     language: data.language === "vi" ? "vi" : "en",
     translationSlug: typeof data.translationSlug === "string" ? data.translationSlug : undefined,
+    translationUrl: typeof data.translationUrl === "string" ? data.translationUrl : undefined,
     draft: Boolean(data.draft),
     content,
   }
@@ -52,8 +54,12 @@ export function getArticleBySlug(slug: string): Article | undefined {
   return getAllArticles().find((a) => a.slug === slug)
 }
 
-export function getArticleTranslation(article: Article): Article | undefined {
-  return article.translationSlug ? getArticleBySlug(article.translationSlug) : undefined
+export function getArticleTranslation(article: Article): { language: Article["language"]; href: string } | undefined {
+  if (article.translationUrl) {
+    return { language: article.language === "en" ? "vi" : "en", href: article.translationUrl }
+  }
+  const translation = article.translationSlug ? getArticleBySlug(article.translationSlug) : undefined
+  if (translation) return { language: translation.language, href: `/blog/${translation.slug}/` }
 }
 
 export function getRelatedArticles(slug: string, limit = 3): Article[] {
