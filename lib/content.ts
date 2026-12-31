@@ -177,6 +177,9 @@ export const footer = {
     { label: "GitHub", href: "https://github.com/nguyentran4896" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nguyentran4896" },
     { label: "ORCID", href: "https://orcid.org/0009-0003-6853-4316" },
+    { label: "Facebook", href: "https://www.facebook.com/nguyentran4896" },
+    { label: "Instagram", href: "https://www.instagram.com/nguyentrdk/" },
+    { label: "TikTok", href: "https://www.tiktok.com/@nguyentrandinhkhoi" },
   ],
 }
 
@@ -307,9 +310,8 @@ export const facts: Fact[] = [
   {
     id: "contact",
     title: "Contact",
-    keywords: "contact email reach message talk linkedin github orcid get in touch social hello connect",
-    answer:
-      "Email nguyentran4896@gmail.com, or find Nguyen on GitHub (nguyentran4896), LinkedIn (nguyentran4896) and ORCID.",
+    keywords: "contact email reach message talk linkedin github orcid facebook instagram tiktok get in touch social hello connect",
+    answer: `Email ${footer.email}, or use the profile links in the Contact section to find Nguyen on ${new Intl.ListFormat("en").format(footer.socials.map(({ label }) => label))}.`,
     href: "/#contact",
     source: "Contact",
   },

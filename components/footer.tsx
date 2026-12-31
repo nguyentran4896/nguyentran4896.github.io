@@ -12,7 +12,7 @@ export function Footer() {
         <a
           href={`mailto:${footer.email}`}
           data-swt="cta"
-          className="mt-10 inline-flex items-center gap-3 rounded-full bg-accent-text px-7 py-4 text-base font-medium text-accent-foreground transition hover:brightness-95 sm:text-lg"
+          className="mt-10 inline-flex items-center gap-3 rounded-full bg-accent-text px-4 py-4 text-base font-medium text-accent-foreground transition hover:brightness-95 sm:px-7 sm:text-lg"
         >
           {footer.email} <ArrowUpRight className="size-5" aria-hidden />
         </a>
@@ -21,7 +21,7 @@ export function Footer() {
           <p data-swt="text">
             © {new Date().getFullYear()} Nguyen Tran · {footer.location}
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {footer.socials.map((s) => (
               <li key={s.label}>
                 <a

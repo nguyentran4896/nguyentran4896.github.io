@@ -101,10 +101,7 @@ const personJsonLd = {
     addressLocality: "Ho Chi Minh City",
     addressCountry: "VN",
   },
-  sameAs: [
-    "https://github.com/nguyentran4896",
-    "https://www.linkedin.com/in/nguyentran4896",
-  ],
+  sameAs: footer.socials.map(({ href }) => href),
   knowsAbout: [
     "Software Engineering",
     "Artificial Intelligence",
