@@ -14,7 +14,7 @@ The part I want to share is what we did with a color fundus photograph. Patholog
 
 The first answer is a grade for the whole image. The second needs to point to a region on the photograph.
 
-We used MobileNetV2 for grading under the META-PM system and MANet for lesion segmentation, including regions of retinal hemorrhage. We trained the two models on a dataset of 1,542 images and evaluated them on a separate set of 116 images. [APAO 2026 abstract no. 200404](https://2026.apaophth.org/wp-content/uploads/abstract-book_all-in-one_v2.pdf#page=497)
+We used MobileNetV2 for grading under the META-PM system and MANet for lesion segmentation, including regions of retinal hemorrhage. We started with 1,542 fundus photographs. After training, we evaluated both models on a separate set of 116 images. [APAO 2026 abstract no. 200404](https://2026.apaophth.org/wp-content/uploads/abstract-book_all-in-one_v2.pdf#page=497)
 
 On that evaluation set, the model detected pathologic myopia with 93.06% sensitivity and 90.91% specificity. Those figures describe how often it correctly identified images with and without pathologic myopia under our study criteria. Analysis took 6.06 seconds per image on average in the study. [APAO 2026 abstract no. 200404](https://2026.apaophth.org/wp-content/uploads/abstract-book_all-in-one_v2.pdf#page=497)
 
