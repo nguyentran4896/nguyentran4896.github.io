@@ -22,13 +22,15 @@ export function GET() {
 
   const items = articles
     .map((a) => {
-      const url = `${SITE_URL}/blog/${a.slug}`
+      // Preserve the identifiers already seen by feed readers.
+      const guid = `${SITE_URL}/blog/${a.slug}`
+      const url = `${guid}/`
       const pubDate = a.date ? new Date(a.date).toUTCString() : updated
       return `
     <item>
       <title>${escapeXml(a.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <guid isPermaLink="true">${guid}</guid>
       <pubDate>${pubDate}</pubDate>
       <description>${escapeXml(a.excerpt)}</description>
       ${a.tags.map((t) => `<category>${escapeXml(t)}</category>`).join("")}
@@ -40,7 +42,7 @@ export function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(site.title)}</title>
-    <link>${SITE_URL}</link>
+    <link>${SITE_URL}/</link>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <description>${escapeXml(site.description)}</description>
     <language>en</language>
